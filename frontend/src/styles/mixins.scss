@@ -1,0 +1,124 @@
+@use 'sass:color';
+@use './variables.scss' as *;
+
+// 清除浮动
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// 文本省略
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本省略
+@mixin text-ellipsis-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// 居中
+@mixin center($position: absolute) {
+  position: $position;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// Flex居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex布局
+@mixin flex($direction: row, $justify: flex-start, $align: stretch) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+// 响应式断点
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == xs {
+    @media (max-width: #{$breakpoint-xs - 1px}) {
+      @content;
+    }
+  } @else if $breakpoint == sm {
+    @media (min-width: #{$breakpoint-sm}) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: #{$breakpoint-md}) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: #{$breakpoint-lg}) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: #{$breakpoint-xl}) {
+      @content;
+    }
+  }
+}
+
+// 按钮样式
+@mixin button-style($bg-color, $text-color: #fff, $border-color: $bg-color) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+  
+  &:hover {
+    background-color: color.adjust($bg-color, $lightness: 10%);
+    border-color: color.adjust($border-color, $lightness: 10%);
+  }
+  
+  &:active {
+    background-color: color.adjust($bg-color, $lightness: -10%);
+    border-color: color.adjust($border-color, $lightness: -10%);
+  }
+}
+
+// 卡片样式
+@mixin card-style {
+  background: $bg-color;
+  border-radius: $border-radius-large;
+  box-shadow: $box-shadow-light;
+  padding: $spacing-large;
+}
+
+// 输入框样式
+@mixin input-style {
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: $spacing-small $spacing-base;
+  font-size: $font-size-base;
+  transition: border-color $transition-duration $transition-function;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+  }
+}
+
+// 动画
+@mixin transition($property: all, $duration: $transition-duration, $function: $transition-function) {
+  transition: $property $duration $function;
+}
+
+// 渐变背景
+@mixin gradient-bg($start-color, $end-color, $direction: to right) {
+  background: linear-gradient($direction, $start-color, $end-color);
+}

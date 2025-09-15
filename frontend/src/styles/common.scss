@@ -1,0 +1,271 @@
+@use 'sass:color';
+@use './variables.scss' as *;
+@use './mixins.scss' as *;
+
+// 通用样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: $font-size-base;
+  color: $text-color-primary;
+  background-color: $bg-color-page;
+}
+
+// 链接样式
+a {
+  color: $primary-color;
+  text-decoration: none;
+  @include transition(color);
+  
+  &:hover {
+    color: color.adjust($primary-color, $lightness: 10%);
+  }
+}
+
+// 按钮样式
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-small $spacing-base;
+  border: 1px solid transparent;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  font-weight: 500;
+  cursor: pointer;
+  @include transition(all);
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  &.btn-primary {
+    @include button-style($primary-color);
+  }
+  
+  &.btn-success {
+    @include button-style($success-color);
+  }
+  
+  &.btn-warning {
+    @include button-style($warning-color);
+  }
+  
+  &.btn-danger {
+    @include button-style($danger-color);
+  }
+  
+  &.btn-outline {
+    background: transparent;
+    color: $primary-color;
+    border-color: $primary-color;
+    
+    &:hover {
+      background: $primary-color;
+      color: #fff;
+    }
+  }
+}
+
+// 卡片样式
+.card {
+  @include card-style;
+  margin-bottom: $spacing-large;
+  
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-base;
+    padding-bottom: $spacing-base;
+    border-bottom: 1px solid $border-color-lighter;
+    
+    .card-title {
+      font-size: $font-size-large;
+      font-weight: 600;
+      color: $text-color-primary;
+    }
+  }
+  
+  .card-body {
+    padding: $spacing-base 0;
+  }
+  
+  .card-footer {
+    padding-top: $spacing-base;
+    border-top: 1px solid $border-color-lighter;
+  }
+}
+
+// 表单样式
+.form-group {
+  margin-bottom: $spacing-base;
+  
+  .form-label {
+    display: block;
+    margin-bottom: $spacing-small;
+    font-weight: 500;
+    color: $text-color-primary;
+  }
+  
+  .form-control {
+    @include input-style;
+    width: 100%;
+  }
+  
+  .form-error {
+    margin-top: $spacing-small;
+    font-size: $font-size-small;
+    color: $danger-color;
+  }
+}
+
+// 表格样式
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th, td {
+    padding: $spacing-base;
+    text-align: left;
+    border-bottom: 1px solid $border-color-lighter;
+  }
+  
+  th {
+    background-color: $fill-color-light;
+    font-weight: 600;
+    color: $text-color-primary;
+  }
+  
+  td {
+    color: $text-color-regular;
+  }
+  
+  tr:hover {
+    background-color: $fill-color-extra-light;
+  }
+}
+
+// 状态标签
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: $border-radius-small;
+  font-size: $font-size-small;
+  font-weight: 500;
+  
+  &.status-success {
+    background-color: rgba($success-color, 0.1);
+    color: $success-color;
+  }
+  
+  &.status-warning {
+    background-color: rgba($warning-color, 0.1);
+    color: $warning-color;
+  }
+  
+  &.status-danger {
+    background-color: rgba($danger-color, 0.1);
+    color: $danger-color;
+  }
+  
+  &.status-info {
+    background-color: rgba($info-color, 0.1);
+    color: $info-color;
+  }
+}
+
+// 加载状态
+.loading {
+  @include flex-center;
+  padding: $spacing-large;
+  color: $text-color-secondary;
+}
+
+// 空状态
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-extra-large;
+  color: $text-color-secondary;
+  
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: $spacing-base;
+    opacity: 0.5;
+  }
+  
+  .empty-text {
+    font-size: $font-size-base;
+  }
+}
+
+// 工具类
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: $primary-color; }
+.text-success { color: $success-color; }
+.text-warning { color: $warning-color; }
+.text-danger { color: $danger-color; }
+.text-info { color: $info-color; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: $spacing-extra-small; }
+.mb-2 { margin-bottom: $spacing-small; }
+.mb-3 { margin-bottom: $spacing-base; }
+.mb-4 { margin-bottom: $spacing-medium; }
+.mb-5 { margin-bottom: $spacing-large; }
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: $spacing-extra-small; }
+.mt-2 { margin-top: $spacing-small; }
+.mt-3 { margin-top: $spacing-base; }
+.mt-4 { margin-top: $spacing-medium; }
+.mt-5 { margin-top: $spacing-large; }
+
+.p-0 { padding: 0; }
+.p-1 { padding: $spacing-extra-small; }
+.p-2 { padding: $spacing-small; }
+.p-3 { padding: $spacing-base; }
+.p-4 { padding: $spacing-medium; }
+.p-5 { padding: $spacing-large; }
+
+.d-none { display: none; }
+.d-block { display: block; }
+.d-flex { display: flex; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+
+.w-100 { width: 100%; }
+.h-100 { height: 100%; }
+
+// 响应式工具类
+@include respond-to(xs) {
+  .d-xs-none { display: none; }
+  .d-xs-block { display: block; }
+}
+
+@include respond-to(sm) {
+  .d-sm-none { display: none; }
+  .d-sm-block { display: block; }
+}
+
+@include respond-to(md) {
+  .d-md-none { display: none; }
+  .d-md-block { display: block; }
+}
+
+@include respond-to(lg) {
+  .d-lg-none { display: none; }
+  .d-lg-block { display: block; }
+}
